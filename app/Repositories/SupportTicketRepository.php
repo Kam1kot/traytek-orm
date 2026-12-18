@@ -24,6 +24,11 @@ class SupportTicketRepository
         return SupportTicket::query()->with(['client', 'technician'])->find($id);
     }
 
+    public function findForUpdate(int $id): ?SupportTicket
+    {
+        return SupportTicket::query()->lockForUpdate()->find($id);
+    }
+
     public function update(int $id, array $attributes)
     {
         $ticket = SupportTicket::query()->findOrFail($id);
